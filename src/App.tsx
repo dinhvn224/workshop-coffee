@@ -1,7 +1,4 @@
-import { Refine, Authenticated } from "@refinedev/core";
-import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
-import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
-
+import { Refine } from "@refinedev/core";
 import {
   ErrorComponent,
   useNotificationProvider,
@@ -10,168 +7,82 @@ import {
 } from "@refinedev/antd";
 import "@refinedev/antd/dist/reset.css";
 
-import { dataProvider } from "@/providers/dataProvider";
+import { dataProvider } from "./providers/dataProvider";
 import { App as AntdApp } from "antd";
-import { BrowserRouter, Route, Routes, Outlet } from "react-router";
+import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
 import routerBindings, {
   NavigateToResource,
-  CatchAllNavigate,
   UnsavedChangesNotifier,
   DocumentTitleHandler,
 } from "@refinedev/react-router";
 import { ColorModeContextProvider } from "./contexts/color-mode";
 import { Header } from "./components/header";
-import { LoginPage } from "./pages/login";
-import { Register } from "./pages/register";
-import { ForgotPassword } from "./pages/forgotPassword";
-import { authProvider } from "./providers/authProvider";
+import { AppstoreOutlined } from "@ant-design/icons";
 import {
-  ProductCreate,
-  ProductEdit,
-  ProductList,
-  ProductShow,
-} from "./pages/products";
-import { ProductOutlined, UserOutlined } from "@ant-design/icons";
-import TasksListPage from "./tasks";
-import { TasksCreatePage } from "./tasks/create";
-import { TasksEditPage } from "./tasks/edit";
-import UserList from "./pages/users/list";
-import UserCreate from "./pages/users/create";
-import UserEdit from "./pages/users/edit";
-import UserShow from "./pages/users/show";
+  StageList,
+  StageCreate,
+  StageEdit,
+  StageShow,
+} from "./pages/stages";
 
 function App() {
   return (
     <BrowserRouter>
-      <RefineKbarProvider>
-        <ColorModeContextProvider>
-          <AntdApp>
-            <Refine
-              dataProvider={dataProvider(
-                import.meta.env.VITE_BE_API_URL || "http://localhost:4000/api"
-              )}
-              notificationProvider={useNotificationProvider}
-              routerProvider={routerBindings}
-              authProvider={authProvider}
-              resources={[
-                {
-                  name: "users",
-                  list: "/users",
-                  edit: "/users/edit/:id",
-                  meta: {
-                    // canDelete: true,
-                    icon: <UserOutlined />,
-                  },
+      <ColorModeContextProvider>
+        <AntdApp>
+          <Refine
+            dataProvider={dataProvider(
+              import.meta.env.VITE_BE_API_URL || "https://be-nestjs-crm-production.up.railway.app"
+            )}
+            notificationProvider={useNotificationProvider}
+            routerProvider={routerBindings}
+            resources={[
+              {
+                name: "stages",
+                list: "/stages",
+                create: "/stages/create",
+                edit: "/stages/edit/:id",
+                show: "/stages/show/:id",
+                meta: {
+                  canDelete: true,
+                  icon: <AppstoreOutlined />,
                 },
-                {
-                  name: "products",
-                  list: "/products",
-                  create: "/products/create",
-                  edit: "/products/edit/:id",
-                  show: "/products/show/:id",
-                  meta: {
-                    canDelete: true,
-                    icon: <ProductOutlined />,
-                  },
-                },
-                {
-                  name: "activities",
-                  list: "/activities",
-                  create: "/activities/new",
-                  edit: "/activities/edit/:id",
-                  show: "/activities/show/:id",
-                  meta: {
-                    canDelete: true,
-                    icon: <ProductOutlined />,
-                  },
-                },
-                {
-                  name: "users",
-                  list: "/users",
-                  create: "/users/create",
-                  edit: "/users/edit/:id",
-                  show: "/users/show/:id",
-                  meta: {
-                    canDelete: true,
-                    icon: <ProductOutlined />,
-                  },
-                },
-              ]}
-              options={{
-                syncWithLocation: true,
-                warnWhenUnsavedChanges: true,
-                useNewQueryKeys: true,
-                projectId: "eA9seV-MdQw4Z-qzamgL",
-              }}
-            >
-              <Routes>
-                <Route
-                  element={
-                    <Authenticated
-                      key="authenticated-inner"
-                      fallback={<CatchAllNavigate to="/login" />}
-                    >
-                      <ThemedLayoutV2
-                        Header={Header}
-                        Sider={(props) => <ThemedSiderV2 {...props} fixed />}
-                      >
-                        <Outlet />
-                      </ThemedLayoutV2>
-                      //{" "}
-                    </Authenticated>
-                  }
-                >
-                  <Route element={<NavigateToResource resource="tasks" />} />
-                  <Route path="/users">
-                    <Route index element={<UserList />} />
-                    <Route path="edit/:id" element={<UserEdit />} />
-                  </Route>
-                  <Route path="/products">
-                    <Route index element={<ProductList />} />
-                    <Route path="create" element={<ProductCreate />} />
-                    <Route path="edit/:id" element={<ProductEdit />} />
-                    <Route path="show/:id" element={<ProductShow />} />
-                  </Route>
-                  <Route path="/activities">
-                    <Route index element={<TasksListPage />} />
-                    <Route path="new" element={<TasksCreatePage />} />
-                    <Route path="edit/:id" element={<TasksEditPage />} />
-                    {/*
-
-                      <Route path="show/:id" element={<TaskShow />} /> */}
-                  </Route>
-                  <Route path="/users">
-                    <Route index element={<UserList />} />
-                    <Route path="create" element={<UserCreate />} />
-                    <Route path="edit/:id" element={<UserEdit />} />
-                    <Route path="show/:id" element={<UserShow />} />
-                  </Route>
-                  <Route path="*" element={<ErrorComponent />} />
+              },
+            ]}
+            options={{
+              syncWithLocation: true,
+              warnWhenUnsavedChanges: true,
+              useNewQueryKeys: true,
+              projectId: "eA9seV-MdQw4Z-qzamgL",
+            }}
+          >
+            <Routes>
+              <Route
+                element={
+                  <ThemedLayoutV2
+                    Header={Header}
+                    Sider={(props) => <ThemedSiderV2 {...props} fixed />}
+                  >
+                    <Outlet />
+                  </ThemedLayoutV2>
+                }
+              >
+                <Route element={<NavigateToResource resource="stages" />} />
+                <Route path="/stages">
+                  <Route index element={<StageList />} />
+                  <Route path="create" element={<StageCreate />} />
+                  <Route path="edit/:id" element={<StageEdit />} />
+                  <Route path="show/:id" element={<StageShow />} />
                 </Route>
-                <Route
-                  element={
-                    <Authenticated
-                      key="authenticated-outer"
-                      fallback={<Outlet />}
-                    >
-                      <NavigateToResource />
-                      //{" "}
-                    </Authenticated>
-                  }
-                >
-                  <Route path="/login" element={<LoginPage />} />
-                  <Route path="/register" element={<Register />} />
-                  <Route path="/forgot-password" element={<ForgotPassword />} />
-                </Route>
-              </Routes>
+                <Route path="*" element={<ErrorComponent />} />
+              </Route>
+            </Routes>
 
-              <RefineKbar />
-              <UnsavedChangesNotifier />
-              <DocumentTitleHandler />
-            </Refine>
-          </AntdApp>
-        </ColorModeContextProvider>
-      </RefineKbarProvider>
+            <UnsavedChangesNotifier />
+            <DocumentTitleHandler />
+          </Refine>
+        </AntdApp>
+      </ColorModeContextProvider>
     </BrowserRouter>
   );
 }
